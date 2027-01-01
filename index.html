@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivanshi's 2027 Vault — A New Year Mystery</title>
+  <meta name="description" content="An interactive New Year 2027 mystery adventure and love letter for Shivanshi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Starfield & Interactive Sparklers -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <!-- Finale Fireworks & Floating Wish Lanterns -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Radial Atmosphere Glow -->
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Celestial Navigation / Progress Bar -->
+  <header class="topbar" id="topbar">
+    <div class="brand" role="banner">
+      <span class="brand-star">✦</span>
+      <span class="brand-title" id="brand-title">Midnight Vault 2027</span>
+    </div>
+
+    <nav class="constellation-nav" aria-label="Mystery Progress">
+      <button class="key-node active" data-stage="0" title="Welcome" aria-label="Welcome">
+        <span class="key-dot">✦</span>
+      </button>
+      <span class="key-line"></span>
+      <button class="key-node" data-stage="1" title="Chapter I: Starlight Cipher" aria-label="Chapter I: Starlight Cipher" disabled>
+        <span class="key-dot">I</span>
+      </button>
+      <span class="key-line"></span>
+      <button class="key-node" data-stage="2" title="Chapter II: Celestial Memory" aria-label="Chapter II: Celestial Memory" disabled>
+        <span class="key-dot">II</span>
+      </button>
+      <span class="key-line"></span>
+      <button class="key-node" data-stage="3" title="Chapter III: Moonlight Cryptex" aria-label="Chapter III: Moonlight Cryptex" disabled>
+        <span class="key-dot">III</span>
+      </button>
+      <span class="key-line"></span>
+      <button class="key-node" data-stage="4" title="Chapter IV: Midnight Riddles" aria-label="Chapter IV: Midnight Riddles" disabled>
+        <span class="key-dot">IV</span>
+      </button>
+      <span class="key-line"></span>
+      <button class="key-node vault-node" data-stage="5" title="2027 Surprise Vault" aria-label="2027 Surprise Vault" disabled>
+        <span class="key-dot">♛</span>
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="sound-toggle" class="icon-btn" type="button" aria-label="Toggle music box chimes" title="Music Box Chimes">
+        <span id="sound-icon">♪</span>
+      </button>
+      <button id="reset-btn" class="icon-btn" type="button" aria-label="Replay from start" title="Replay Mystery">
+        <span>↺</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage-container">
+    <!-- STAGE 0: WELCOME -->
+    <section id="stage-welcome" class="stage active" aria-labelledby="welcome-heading">
+      <div class="glass-card hero-card">
+        <div class="moon-crest" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="crest-svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde6b4" />
+                <stop offset="50%" stop-color="#f2c472" />
+                <stop offset="100%" stop-color="#d8925b" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="3 5" opacity="0.65" />
+            <path d="M68 25a34 34 0 1 0 26 55 27 27 0 1 1-26-55z" fill="url(#goldGrad)" />
+            <path d="M84 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f7a8b8" />
+            <circle cx="42" cy="36" r="2" fill="#fde6b4" />
+            <circle cx="90" cy="64" r="1.5" fill="#fde6b4" />
+          </svg>
+        </div>
+
+        <p class="eyebrow" id="welcome-eyebrow">A NEW YEAR MYSTERY · 2027</p>
+        <h1 id="welcome-heading" class="display-title">
+          For <span id="recipient-name" class="accent-script">Shivanshi</span>
+        </h1>
+        <p id="welcome-subtitle" class="lead-copy">
+          Midnight has arrived, and a secret vault is waiting just for you. Unlock four enchanted star keys to reveal your New Year surprise.
+        </p>
+
+        <div class="chapter-preview-pills">
+          <span class="pill">✦ Starlight Cipher</span>
+          <span class="pill">✦ Tarot Memory</span>
+          <span class="pill">✦ Moonlight Cryptex</span>
+          <span class="pill">✦ Midnight Riddles</span>
+        </div>
+
+        <button id="start-journey-btn" class="primary-btn" type="button">
+          <span>Begin the Mystery</span>
+          <span class="btn-spark">✦</span>
+        </button>
+        <p class="micro-note">Best experienced with a smile · Tap stars anywhere for sparkles</p>
+      </div>
+    </section>
+
+    <!-- STAGE 1: STARLIGHT CIPHER -->
+    <section id="stage-cipher" class="stage" aria-labelledby="cipher-heading">
+      <div class="glass-card game-card">
+        <div class="chapter-tag">CHAPTER I · STAR KEY 1 OF 4</div>
+        <h2 id="cipher-heading" class="section-title">The Starlight Cipher</h2>
+        <p id="cipher-riddle" class="riddle-copy"></p>
+
+        <div class="cipher-layout">
+          <div class="astrolabe-wrap" aria-hidden="true">
+            <div class="astrolabe-outer">
+              <div class="astrolabe-ring" id="astrolabe-ring">
+                <span class="astro-mark m0">✦</span>
+                <span class="astro-mark m1">☽</span>
+                <span class="astro-mark m2">✧</span>
+                <span class="astro-mark m3">♥</span>
+              </div>
+              <div class="astrolabe-core">
+                <span class="shift-label">SHIFT</span>
+                <span class="shift-value" id="cipher-shift-val">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cipher-panels">
+            <div class="telegram-box">
+              <span class="box-label">ENCRYPTED STAR MESSAGE</span>
+              <p id="cipher-encoded" class="mono-cipher"></p>
+            </div>
+
+            <div class="telegram-box decoded-box">
+              <span class="box-label">LIVE DECODED PREVIEW</span>
+              <p id="cipher-decoded" class="mono-cipher decoded-text"></p>
+            </div>
+
+            <div class="cipher-controls">
+              <button id="cipher-prev" class="step-btn" type="button" aria-label="Decrease shift">−</button>
+              <input id="cipher-slider" type="range" min="0" max="25" value="0" aria-label="Star shift dial" />
+              <button id="cipher-next" class="step-btn" type="button" aria-label="Increase shift">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="cipher-hint-btn" class="ghost-btn" type="button">Need a Gentle Hint?</button>
+          <button id="cipher-submit-btn" class="primary-btn" type="button">Unlock First Star Key ✦</button>
+        </div>
+
+        <div id="cipher-hint-box" class="hint-banner hidden"></div>
+        <div id="cipher-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: CELESTIAL MEMORY MATCH -->
+    <section id="stage-memory" class="stage" aria-labelledby="memory-heading">
+      <div class="glass-card game-card">
+        <div class="chapter-tag">CHAPTER II · STAR KEY 2 OF 4</div>
+        <h2 id="memory-heading" class="section-title">The Enchanted Tarot Match</h2>
+        <p class="riddle-copy">
+          Pair all six celestial charms beneath the velvet cards. Every matched pair reveals a word of our midnight spell.
+        </p>
+
+        <div class="memory-stats">
+          <span>Pairs Found: <strong id="memory-pairs">0 / 6</strong></span>
+          <span>Moves: <strong id="memory-moves">0</strong></span>
+        </div>
+
+        <div id="memory-poem-tray" class="poem-tray" aria-label="Revealed secret phrase"></div>
+
+        <div id="memory-grid" class="memory-grid" role="grid" aria-label="Memory cards"></div>
+
+        <div class="action-row">
+          <button id="memory-shuffle-btn" class="ghost-btn" type="button">Reshuffle Cards</button>
+          <button id="memory-unlock-btn" class="primary-btn hidden" type="button">Claim Second Star Key ✦</button>
+        </div>
+        <div id="memory-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: MOONLIGHT UV LETTER & CRYPTEX -->
+    <section id="stage-uv" class="stage" aria-labelledby="uv-heading">
+      <div class="glass-card game-card">
+        <div class="chapter-tag">CHAPTER III · STAR KEY 3 OF 4</div>
+        <h2 id="uv-heading" class="section-title">The Moonlight Ink &amp; Cryptex</h2>
+        <p class="riddle-copy">
+          Move your finger or cursor across the starry postcard to shine the Moonlight Lens. Spot the four glowing secret digits (<strong>I</strong> to <strong>IV</strong>), then dial them into the golden cryptex below.
+        </p>
+
+        <div class="uv-card-wrap">
+          <div id="uv-card" class="uv-card" tabindex="0" aria-label="Interactive invisible ink letter. Move cursor or touch to reveal secret digits.">
+            <div class="uv-visible-layer">
+              <div class="uv-stamp">POSTCARD · JAN 1, 2027</div>
+              <p id="uv-poem" class="uv-poem"></p>
+              <p class="uv-instruction">✦ Sweep across this card with your cursor or finger ✦</p>
+            </div>
+
+            <div id="uv-secret-layer" class="uv-secret-layer">
+              <div id="uv-clues-container" class="uv-clues-container"></div>
+            </div>
+            <div id="uv-spotlight-ring" class="uv-spotlight-ring" aria-hidden="true"></div>
+          </div>
+
+          <div class="uv-helpers">
+            <button id="uv-reveal-btn" class="ghost-btn" type="button">Toggle Full Moonlight Glow</button>
+          </div>
+        </div>
+
+        <div class="cryptex-container">
+          <div class="box-label">GOLDEN CRYPTEX LOCK</div>
+          <div id="cryptex-dials" class="cryptex-dials"></div>
+        </div>
+
+        <div class="action-row">
+          <button id="cryptex-submit-btn" class="primary-btn" type="button">Turn the Cryptex Key ✦</button>
+        </div>
+        <div id="uv-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: MIDNIGHT RIDDLES -->
+    <section id="stage-riddles" class="stage" aria-labelledby="riddles-heading">
+      <div class="glass-card game-card">
+        <div class="chapter-tag">CHAPTER IV · STAR KEY 4 OF 4</div>
+        <h2 id="riddles-heading" class="section-title">The Three Midnight Riddles</h2>
+        <p class="riddle-copy">
+          One final challenge before the vault opens. Answer all three whispers of the heart.
+        </p>
+
+        <div id="riddle-dots" class="riddle-dots" aria-label="Riddle progress"></div>
+
+        <div id="riddle-card" class="riddle-panel">
+          <div class="riddle-number" id="riddle-number">RIDDLE 1 OF 3</div>
+          <h3 id="riddle-question" class="riddle-question"></h3>
+          <div id="riddle-options" class="riddle-options"></div>
+          <div id="riddle-text-wrap" class="riddle-text-wrap hidden">
+            <input id="riddle-text-input" type="text" class="text-input" placeholder="Type your answer..." autocomplete="off" />
+            <button id="riddle-text-submit" class="primary-btn" type="button">Answer ✦</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="riddle-hint-btn" class="ghost-btn" type="button">Whisper a Hint</button>
+        </div>
+        <div id="riddle-hint-box" class="hint-banner hidden"></div>
+        <div id="riddle-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: THE 2027 GRAND FINALE VAULT -->
+    <section id="stage-finale" class="stage" aria-labelledby="finale-heading">
+      <!-- Sealed Gate before Wax Break -->
+      <div id="vault-sealed-view" class="glass-card hero-card">
+        <div class="collected-keys">
+          <span class="collected-key">✦ Key I</span>
+          <span class="collected-key">✦ Key II</span>
+          <span class="collected-key">✦ Key III</span>
+          <span class="collected-key">✦ Key IV</span>
+        </div>
+        <h2 id="finale-heading" class="display-title">All Four Star Keys Unlocked!</h2>
+        <p class="lead-copy">
+          The Midnight Vault of 2027 is humming with golden light. Tap the wax seal to open your New Year surprise.
+        </p>
+        <button id="open-vault-btn" class="wax-seal-btn" type="button" aria-label="Break the wax seal and open surprise">
+          <span class="wax-seal-inner">
+            <span class="wax-year">2027</span>
+            <span class="wax-heart">♥</span>
+            <span class="wax-cta">BREAK SEAL</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Unlocked Celebration View -->
+      <div id="vault-open-view" class="finale-stack hidden">
+        <div class="glass-card celebration-banner">
+          <div class="eyebrow">✦ HAPPY NEW YEAR 2027 ✦</div>
+          <h2 id="finale-title" class="display-title"></h2>
+          <p id="finale-subtitle" class="lead-copy"></p>
+          <div class="sky-tip">✨ Tap anywhere in the night sky to launch extra fireworks ✨</div>
+        </div>
+
+        <!-- Love Letter -->
+        <article class="glass-card letter-card">
+          <div class="letter-crest">❦</div>
+          <h3 class="letter-heading" id="letter-heading"></h3>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-signature" class="letter-signature"></p>
+        </article>
+
+        <!-- Keepsake Polaroids -->
+        <section class="glass-card keepsakes-section">
+          <div class="chapter-tag">LITTLE THINGS I ADORE</div>
+          <h3 class="section-title">Golden Keepsakes</h3>
+          <div id="keepsake-grid" class="keepsake-grid"></div>
+        </section>
+
+        <!-- Redeemable 2027 Love Tickets -->
+        <section class="glass-card tickets-section">
+          <div class="chapter-tag">VALID ALL THROUGH 2027</div>
+          <h3 class="section-title">Your Midnight Wish Tickets</h3>
+          <p class="riddle-copy">Tap any golden ticket whenever you want to claim it — I owe you every single one.</p>
+          <div id="coupons-grid" class="coupons-grid"></div>
+        </section>
+
+        <!-- Sky Lantern Wish Launcher -->
+        <section class="glass-card lantern-section">
+          <div class="chapter-tag">MAKE A 2027 WISH</div>
+          <h3 class="section-title">Release a Sky Lantern</h3>
+          <p class="riddle-copy">Write a wish, dream, or little message for 2027 and watch it float upward into the fireworks sky.</p>
+          <form id="lantern-form" class="lantern-form">
+            <input id="lantern-input" type="text" maxlength="64" class="text-input" placeholder="My 2027 wish is..." required />
+            <button type="submit" class="primary-btn">Release Lantern ✦</button>
+          </form>
+          <div id="lantern-count-msg" class="micro-note"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chapter Complete Modal Toast -->
+  <div id="unlock-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unlock-modal-title">
+    <div class="glass-card modal-card">
+      <div class="modal-spark">✦</div>
+      <div class="chapter-tag" id="unlock-modal-tag">STAR KEY UNLOCKED</div>
+      <h3 id="unlock-modal-title" class="section-title"></h3>
+      <p id="unlock-modal-note" class="modal-note"></p>
+      <button id="unlock-modal-next" class="primary-btn" type="button">Continue to Next Clue ✦</button>
+    </div>
+  </div>
+
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
